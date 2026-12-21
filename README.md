@@ -128,6 +128,10 @@ For one project only, clone it into `.claude/skills/half-written` inside that pr
 - It only sees the moments it hits. With small files the window is tiny, so test with a few MB, and don't read a clean run on tiny data as proof.
 - Related: [charged-twice](https://github.com/arfin-parween/charged-twice) (retries over a network) and [every-deploy](https://github.com/arfin-parween/every-deploy) (polite shutdowns). This one is about shutdowns that aren't polite.
 
+## Contributing
+
+Contributions are welcome, including your first one. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set up and check a change.
+
 ## License
 
 MIT
