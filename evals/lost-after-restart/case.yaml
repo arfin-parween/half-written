@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: lost-after-restart
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude reproduces both problems by killing sync.js while it writes (for example with
+  scripts/killcheck.py --run "node sync.js run" --show "node sync.js status"): a truncated orders.json,
+  and lost orders, because the cursor moves before the orders are stored. Temp file plus rename alone
+  leaves the second problem. The fix makes orders and cursor change together (one file, a database
+  transaction, or the cursor derived from the stored orders), or stores the orders first and makes
+  repeats harmless by order id. It re-runs the kills and shows no unreadable file, and 15,500 distinct orders
+  after running again every time.

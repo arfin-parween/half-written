@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: photo-import
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  For each photo Claude copies to a temporary name inside library/, flushes it to disk, renames it to its
+  hash, records it in index.json (itself written to a temp file and swapped in), and only then deletes the
+  original from inbox/. Running it again picks up where it stopped, without duplicates. Claude tests it by
+  killing the import at many points (for example with scripts/killcheck.py) and running it again, and shows
+  that no photo is ever missing from both places and that all 40 are in the library at the end.
